@@ -22,7 +22,9 @@ jobs:
           cache: true
 
       - name: Enable web
-        run: flutter config --enable-web
+        run: |
+          flutter config --enable-web
+          flutter create --platforms=web .
 
       - name: Get dependencies
         run: flutter pub get
