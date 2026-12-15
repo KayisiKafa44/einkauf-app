@@ -38,6 +38,12 @@ jobs:
       - name: Build web app
         run: flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/" --no-web-resources-cdn
 
+      - name: Version web assets to bypass stale browser caches
+        run: |
+          cp build/web/main.dart.js build/web/main-prospekte-v4.dart.js
+          cp build/web/flutter_bootstrap.js build/web/flutter_bootstrap-prospekte-v4.js
+          cp web/latest.html build/web/latest.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,6 +1,14 @@
 {{flutter_js}}
 {{flutter_build_config}}
 
+if (window._flutter?.buildConfig?.builds) {
+  for (const build of window._flutter.buildConfig.builds) {
+    if (build.compileTarget === 'dart2js') {
+      build.mainJsPath = 'main-prospekte-v4.dart.js';
+    }
+  }
+}
+
 _flutter.loader.load({
   config: {
     renderer: 'canvaskit',

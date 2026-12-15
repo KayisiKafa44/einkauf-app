@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <base href="/einkauf-app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#173B3D">
+  <meta name="description" content="Eine einfache, moderne Einkaufsliste.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Einkauf">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Einkauf</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #173B3D; }
+    body { overflow: hidden; }
+    #flutter-loading {
+      box-sizing: border-box;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      color: #F3E9D7;
+      background: #173B3D;
+      font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    #flutter-loading .spinner {
+      width: 30px; height: 30px;
+      border: 3px solid rgba(243,233,215,.25);
+      border-top-color: #4C9E91;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    #flutter-loading.error { white-space: pre-wrap; color: #F3E9D7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    window.showFlutterStartupError = function (reason) {
+      const box = document.getElementById('flutter-loading');
+      if (!box) return;
+      box.classList.add('error');
+      box.textContent = 'Die App konnte nicht gestartet werden. Bitte lade die Seite erneut.\n\n' + String(reason || 'Unbekannter Startfehler');
+    };
+    window.addEventListener('error', function (event) {
+      if (event.target && event.target !== window) {
+        window.showFlutterStartupError(event.target.src || event.target.href || 'Eine App-Datei konnte nicht geladen werden.');
+      } else {
+        window.showFlutterStartupError(event.message || 'JavaScript-Fehler');
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', function (event) {
+      window.showFlutterStartupError(event.reason || 'Ein Startvorgang ist fehlgeschlagen.');
+    });
+  </script>
+</head>
+<body>
+  <div id="flutter-loading" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    Einkauf wird geladen …
+  </div>
+  <script src="flutter_bootstrap-prospekte-v4.js" async></script>
+</body>
+</html>
