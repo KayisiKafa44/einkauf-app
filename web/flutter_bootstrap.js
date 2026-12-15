@@ -4,7 +4,7 @@
 if (window._flutter?.buildConfig?.builds) {
   for (const build of window._flutter.buildConfig.builds) {
     if (build.compileTarget === 'dart2js') {
-      build.mainJsPath = 'main-prospekte-v4.dart.js';
+      build.mainJsPath = 'main-prospekte-v5.dart.js';
     }
   }
 }
