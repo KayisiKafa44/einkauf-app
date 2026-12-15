@@ -40,8 +40,8 @@ jobs:
 
       - name: Version web assets to bypass stale browser caches
         run: |
-          cp build/web/main.dart.js build/web/main-prospekte-v5.dart.js
-          cp build/web/flutter_bootstrap.js build/web/flutter_bootstrap-prospekte-v5.js
+          cp build/web/main.dart.js build/web/main-prospekte-v6.dart.js
+          cp build/web/flutter_bootstrap.js build/web/flutter_bootstrap-prospekte-v6.js
           cp web/latest.html build/web/latest.html
 
       - name: Upload Pages artifact
