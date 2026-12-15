@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/product_catalog.dart';
 import '../models/shopping_item.dart';
 import '../services/local_store.dart';
+import 'prospekte_screen.dart';
 
 const _coral = Color(0xFFE96B70);
 const _mint = Color(0xFF4C9E91);
@@ -129,18 +130,20 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Einkauf',
-          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5),
+        title: Text(
+          _tab == 2 ? 'Prospekte' : 'Einkauf',
+          style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Eigenes Produkt hinzufügen',
-            onPressed: _loading ? null : _addCustomProduct,
-            icon: const Icon(Icons.add_circle_outline),
-          ),
-          const SizedBox(width: 8),
-        ],
+        actions: _tab == 0
+            ? [
+                IconButton(
+                  tooltip: 'Eigenes Produkt hinzufügen',
+                  onPressed: _loading ? null : _addCustomProduct,
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+                const SizedBox(width: 8),
+              ]
+            : null,
       ),
       body: SafeArea(
         child: _loading
@@ -150,6 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   _shoppingView(),
                   _catalogView(),
+                  const ProspekteScreen(),
                   _favoritesView(),
                   _settingsView(),
                 ],
@@ -170,6 +174,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.grid_view_outlined),
             selectedIcon: Icon(Icons.grid_view),
             label: 'Produkte',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: 'Prospekte',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_border),
