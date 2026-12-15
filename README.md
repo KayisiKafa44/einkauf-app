@@ -1,5 +1,6 @@
 # Einkauf App
-
+DIE APP IST NOCH IN TEST PHASE UND IST NICHT FÜR DEN GEBRAUCH GEEIGNET.
+ES LAUFEN DERZEIT NOCH TESTS!
 Flutter shopping-list app for iOS, Android and Web.
 
 ## Current MVP
